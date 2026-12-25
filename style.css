@@ -1,0 +1,438 @@
+:root {
+      --pine-deep: #061813;
+      --pine-mid: #0c2b21;
+      --pine-light: #1a543f;
+      --gold: #f5c75d;
+      --gold-deep: #c9972e;
+      --red: #c92a35;
+      --red-deep: #961b24;
+      --cream: #fdf8ee;
+      --cream-warm: #f2e4c9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 18%, #414f38 0%, #2f3b29 52%, #1e261b 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Background Stars */
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #fff6dc;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0.25;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.18; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* Snow Canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Glowing Star Topper */
+    .tree-star {
+      filter: drop-shadow(0 0 14px rgba(245, 199, 93, 0.9)) drop-shadow(0 0 28px rgba(245, 199, 93, 0.45));
+      animation: starPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(245, 199, 93, 0.85)) drop-shadow(0 0 24px rgba(245, 199, 93, 0.4)); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 0 20px rgba(255, 226, 145, 1)) drop-shadow(0 0 38px rgba(245, 199, 93, 0.65)); }
+    }
+
+    /* Fairy Lights on Tree */
+    .fairy-light {
+      animation: lightGlow var(--ldur, 2.2s) ease-in-out infinite;
+      animation-delay: var(--ldelay, 0s);
+    }
+
+    @keyframes lightGlow {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Hanging Wish Card on Tree */
+    .wish-ornament {
+      position: absolute;
+      transform: translate(-50%, 0);
+      transform-origin: top center;
+      cursor: pointer;
+      z-index: 15;
+      animation: sway var(--sway-dur, 4.5s) ease-in-out infinite;
+      animation-delay: var(--sway-delay, 0s);
+      transition: z-index 0.1s;
+    }
+
+    .wish-ornament:hover,
+    .wish-ornament:focus-visible {
+      z-index: 35;
+      animation-play-state: paused;
+    }
+
+    .wish-ornament-inner {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .wish-ornament:hover .wish-ornament-inner,
+    .wish-ornament:focus-visible .wish-ornament-inner {
+      transform: scale(1.16) translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48), 0 0 16px rgba(245, 199, 93, 0.45);
+    }
+
+    .wish-ornament.is-new .wish-ornament-inner {
+      animation: popNewCard 1.1s ease-out 2;
+      box-shadow: 0 0 0 2px #ffe08a, 0 0 24px rgba(245, 199, 93, 0.85);
+    }
+
+    @keyframes popNewCard {
+      0% { transform: scale(0.6); opacity: 0; }
+      50% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: translate(-50%, 0) rotate(calc(var(--tilt, 1) * -2.2deg)); }
+      50% { transform: translate(-50%, 0) rotate(calc(var(--tilt, 1) * 2.2deg)); }
+    }
+
+    /* Handcrafted Christmas Card / Gift Tag Themes */
+    .theme-red {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 224, 178, 0.16), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 6px),
+        linear-gradient(155deg, #b92d32 0%, #86181e 100%);
+      color: #fdf6e7;
+      border: 1.5px solid rgba(245, 206, 118, 0.65);
+    }
+    .theme-green {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(245, 206, 118, 0.14), transparent 48%),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 6px),
+        linear-gradient(155deg, #275e42 0%, #163a28 100%);
+      color: #fbf5e6;
+      border: 1.5px solid rgba(245, 206, 118, 0.58);
+    }
+    .theme-gold {
+      background:
+        radial-gradient(circle at 22% 16%, rgba(255, 252, 235, 0.45), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(130, 88, 22, 0.03) 0px, rgba(130, 88, 22, 0.03) 2px, transparent 2px, transparent 6px),
+        linear-gradient(155deg, #f8db84 0%, #d49d34 100%);
+      color: #342108;
+      border: 1.5px solid rgba(128, 82, 18, 0.52);
+    }
+    .theme-cream {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.6), transparent 50%),
+        repeating-linear-gradient(0deg, rgba(145, 108, 70, 0.025) 0px, rgba(145, 108, 70, 0.025) 1px, transparent 1px, transparent 5px),
+        linear-gradient(160deg, #fffaf0 0%, #efe0c2 100%);
+      color: #3a2318;
+      border: 1.5px solid rgba(168, 52, 46, 0.45);
+    }
+
+    /* Decorative vintage stitched frame on greeting cards */
+    .xmas-card-frame {
+      position: relative;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+    }
+    .xmas-card-frame::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border-radius: 18px;
+      border: 1.5px dashed currentColor;
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
+    /* Hanging gift-tag shape for cards on the tree */
+    .xmas-tag {
+      position: relative;
+      border-radius: 8px 8px 10px 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+    }
+    .xmas-tag::before {
+      content: '';
+      position: absolute;
+      inset: 2.5px;
+      border-radius: 5px;
+      border: 1px dashed currentColor;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .xmas-tag-eyelet {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #2f3b29;
+      border: 1.5px solid rgba(245, 206, 118, 0.85);
+      margin: -6px auto 2px;
+      position: relative;
+      z-index: 2;
+    }
+    .xmas-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed currentColor;
+      opacity: 0.72;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Subtle glass panel */
+    .glass-panel {
+      background: rgba(39, 50, 34, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 206, 118, 0.26);
+    }
+
+    .glass-strong {
+      background: rgba(34, 44, 30, 0.93);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 206, 118, 0.34);
+    }
+
+    /* Gold Gradient Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe291 0%, #e4b242 52%, #c98f22 100%);
+      color: #1f1404;
+      box-shadow: 0 8px 24px rgba(228, 178, 66, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 28px rgba(228, 178, 66, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Red CTA Button */
+    .btn-red {
+      background: linear-gradient(135deg, #d83a44 0%, #a51e28 100%);
+      color: #fdf8ee;
+      border: 1px solid rgba(245, 199, 93, 0.38);
+      box-shadow: 0 8px 22px rgba(165, 30, 40, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+    }
+    .btn-red:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    /* Heart burst animation */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.38); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.4s ease-out;
+    }
+
+    /* Floating toast */
+    #toast {
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* View fade transition */
+    .screen-fade {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #071b15; }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 199, 93, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 199, 93, 0.48); }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(2, 10, 8, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Ground snow bank */
+    .snow-ground {
+      background: radial-gradient(ellipse at 50% 100%, rgba(253, 248, 238, 0.24) 0%, rgba(253, 248, 238, 0.08) 42%, transparent 74%);
+    }
+
+    @media (max-width: 640px) {
+      .ornament-label {
+        max-width: 64px !important;
+        font-size: 9px !important;
+      }
+      .wish-ornament-inner {
+        padding: 3px 6px !important;
+      }
+    }
+
+    /* Handcrafted Snow Globe (Page 1) */
+    .snow-globe-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .snow-globe-wrap.is-shaking {
+      animation: globeShake 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes globeShake {
+      0% { transform: rotate(0deg) translateX(0); }
+      15% { transform: rotate(-9deg) translateX(-10px); }
+      30% { transform: rotate(8deg) translateX(10px); }
+      45% { transform: rotate(-6deg) translateX(-8px); }
+      60% { transform: rotate(5deg) translateX(7px); }
+      75% { transform: rotate(-3deg) translateX(-4px); }
+      90% { transform: rotate(2deg) translateX(2px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+
+    .globe-dome {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 4px solid rgba(253, 248, 238, 0.55);
+      box-shadow:
+        inset 0 0 28px rgba(255, 250, 235, 0.45),
+        inset -16px -18px 34px rgba(18, 30, 18, 0.45),
+        0 18px 44px rgba(0, 0, 0, 0.45),
+        0 0 36px rgba(245, 206, 118, 0.18);
+      background: #2f3b29;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .snow-globe-wrap:hover .globe-dome {
+      transform: scale(1.025);
+      box-shadow:
+        inset 0 0 32px rgba(255, 250, 235, 0.55),
+        inset -16px -18px 34px rgba(18, 30, 18, 0.4),
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 44px rgba(245, 206, 118, 0.28);
+    }
+
+    @media (min-width: 640px) {
+      .globe-dome {
+        width: 290px;
+        height: 290px;
+      }
+    }
+
+    .globe-glass-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 18%, transparent 38%),
+        radial-gradient(circle at 75% 82%, rgba(255, 232, 165, 0.18) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .globe-snow-drift {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 26px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255, 252, 245, 0.92) 0%, rgba(245, 239, 224, 0.65) 55%, transparent 80%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .globe-base {
+      position: relative;
+      margin-top: -16px;
+      width: 196px;
+      height: 46px;
+      background: linear-gradient(180deg, #8c5a34 0%, #633b1f 55%, #472814 100%);
+      border-radius: 14px 14px 20px 20px;
+      border: 2px solid rgba(245, 206, 118, 0.32);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), inset 0 3px 6px rgba(255, 224, 178, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    @media (min-width: 640px) {
+      .globe-base {
+        width: 224px;
+        height: 50px;
+      }
+    }
+
+    .globe-plaque {
+      background: linear-gradient(135deg, #f8d77d 0%, #cf982b 100%);
+      color: #2b1d07;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      padding: 3px 16px;
+      border-radius: 9999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .globe-wish-note {
+      background: linear-gradient(160deg, #fffaf0 0%, #f2e2c6 100%);
+      color: #362519;
+      border: 2px solid rgba(132, 94, 62, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      transform-origin: top center;
+      animation: notePopOut 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes notePopOut {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.88) rotate(-2deg); }
+      60% { opacity: 1; transform: translateY(3px) scale(1.03) rotate(1deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
